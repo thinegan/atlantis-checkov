@@ -21,7 +21,8 @@ RUN python3 -m venv /opt/checkov \
        "checkov==${CHECKOV_VERSION}" \
     && /opt/checkov/bin/checkov --version
 
-ENV PATH="/opt/checkov/bin:${PATH}"
+# Ensure Checkov is available to Atlantis and its subprocesses.
+ENV PATH="/opt/checkov/bin:/plugins:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
 # Run Atlantis using its original non-root user.
 USER atlantis
