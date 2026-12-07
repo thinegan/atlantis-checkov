@@ -1,8 +1,10 @@
+ARG ATLANTIS_VERSION
+ARG RELEASE_DISTRO_TAG
+ARG CHECKOV_VERSION
+
 FROM ghcr.io/runatlantis/atlantis:v${ATLANTIS_VERSION}-${RELEASE_DISTRO_TAG}
 
 USER root
-
-ARG CHECKOV_VERSION
 
 # Install Python and virtual environment support.
 RUN apt-get update \
