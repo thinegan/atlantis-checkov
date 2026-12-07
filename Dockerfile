@@ -19,6 +19,7 @@ RUN apt-get update \
 RUN python3 -m venv /opt/checkov \
     && /opt/checkov/bin/pip install --no-cache-dir \
        "checkov==${CHECKOV_VERSION}" \
+    && ln -sf /opt/checkov/bin/checkov /usr/local/bin/checkov \
     && /opt/checkov/bin/checkov --version
 
 # Keep Checkov available in the image PATH as well.
