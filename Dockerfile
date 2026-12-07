@@ -1,8 +1,8 @@
-FROM ghcr.io/runatlantis/atlantis:v0.45.0-debian
+FROM ghcr.io/runatlantis/atlantis:v${ATLANTIS_VERSION}-${RELEASE_DISTRO_TAG}
 
 USER root
 
-ARG CHECKOV_VERSION=3.4.14
+ARG CHECKOV_VERSION
 
 # Install Python and virtual environment support.
 RUN apt-get update \
